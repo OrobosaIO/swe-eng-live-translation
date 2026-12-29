@@ -5,6 +5,7 @@ av==16.1.0  # newer versions removed an option faster-whisper 1.2.1 uses
 numpy==2.6.0
 onnxruntime==1.32.0
 huggingface_hub==2.8.0
+sentencepiece==0.2.3
 
 # Testing
 pytest==9.2.0

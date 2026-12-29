@@ -1,0 +1,5 @@
+# Only needed ONCE, to run scripts/convert_translation_model.py.
+# The app itself never imports these. Install with:
+#   pip install -r requirements-convert.txt --extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu
+transformers==5.27.1

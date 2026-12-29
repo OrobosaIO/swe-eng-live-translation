@@ -48,8 +48,13 @@ def load_settings() -> dict:
     device = os.environ.get("DEVICE") or ("cuda" if _gpu_available() else "cpu")
     on_gpu = device == "cuda"
 
+    models_dir = Path(os.environ.get("MODELS_DIR") or PROJECT_DIR / "models")
+
     return {
-        "models_dir": Path(os.environ.get("MODELS_DIR") or PROJECT_DIR / "models"),
+        "models_dir": models_dir,
+        "translation_model_dir": Path(
+            os.environ.get("TRANSLATION_MODEL_DIR") or models_dir / "opus-mt-sv-en-ct2"
+        ),
         "device": device,
         "compute_type": os.environ.get("COMPUTE_TYPE") or ("float16" if on_gpu else "int8"),
         "whisper_size": os.environ.get("WHISPER_SIZE") or ("medium" if on_gpu else "small"),

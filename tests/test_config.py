@@ -36,3 +36,13 @@ def test_environment_overrides(monkeypatch, tmp_path):
     assert s["compute_type"] == "int8_float32"
     assert s["whisper_size"] == "base"
     assert s["models_dir"] == tmp_path
+
+
+def test_translation_model_dir_default_and_override(monkeypatch, tmp_path):
+    _clear_env(monkeypatch)
+    monkeypatch.delenv("TRANSLATION_MODEL_DIR", raising=False)
+    assert config.load_settings()["translation_model_dir"] == (
+        config.PROJECT_DIR / "models" / "opus-mt-sv-en-ct2"
+    )
+    monkeypatch.setenv("TRANSLATION_MODEL_DIR", str(tmp_path))
+    assert config.load_settings()["translation_model_dir"] == tmp_path

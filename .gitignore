@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Church Translator: never commit models, audio or test samples
+models/
+samples/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.webm
+claude.md

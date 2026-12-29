@@ -1,0 +1,4 @@
+# Extra packages for NVIDIA GPUs. Install together with requirements.txt.
+# They provide the CUDA libraries that CTranslate2 needs, so no separate CUDA install is required.
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.29.0.40
